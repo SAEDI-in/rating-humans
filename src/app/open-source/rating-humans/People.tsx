@@ -135,7 +135,7 @@ export function PeopleSearch({label, onPick, exclude}: {
         controls[(next + controls.length) % controls.length].focus();
       }
     }}>
-    <span className="material-symbols-outlined" aria-hidden="true">⌕</span>
+    <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg></span>
     <input type="search" autoComplete="off" aria-label={label} placeholder={label} maxLength={100}
       value={query} onFocus={() => setOpen(true)} onClick={() => setOpen(true)}
       onKeyDown={e => { if (e.key === 'Enter' && open && items.length) select(items[0].id); }}

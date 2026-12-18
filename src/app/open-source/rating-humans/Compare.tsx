@@ -41,7 +41,7 @@ export default function Compare({left, right, navigate}: {
         <PeopleSearch label={index ? 'Change second person' : 'Change first person'}
           exclude={pair[1-index].id} onPick={id => index ? navigate(left.id, id) : navigate(id, right.id)} />
         <Portrait person={person} />
-        <button className="rh-name" onClick={() => navigate(person.id)}>{person.name} ↗</button>
+        <button className="rh-name" onClick={() => navigate(person.id)}>{person.name}<span className="rh-arrow" aria-hidden="true"> ↗</span></button>
         <p>{person.description}</p>
       </div>)}
     </div>
@@ -54,7 +54,7 @@ export default function Compare({left, right, navigate}: {
       return <section key={category.id} className="rh-rate">
         <h3 className="text-xl font-bold">{category.title}</h3><p className="mt-1 text-sm text-zinc-400">{category.description}</p>
         <div className="mt-5 grid grid-cols-2 gap-3">{pair.map(({id: choice, name}) => <button key={choice} disabled={!!busy} onClick={() => void vote(category.id, choice)} aria-pressed={results.mine[category.id] === choice} className="rh-choice">
-          <span className="block font-bold">{name}</span><span className="mt-2 block text-sm text-zinc-400">{count(choice)} votes · {total ? Math.round(count(choice) / total * 100) : 0}% {results.mine[category.id] === choice && '· Your vote'}</span>
+          <span className="block font-bold">{name}</span><span className="mt-2 block text-sm text-zinc-400">{count(choice)} {count(choice) === 1 ? 'vote' : 'votes'} · {total ? Math.round(count(choice) / total * 100) : 0}% {results.mine[category.id] === choice && '· Your vote'}</span>
         </button>)}</div>
       </section>;
     })}</div>}
