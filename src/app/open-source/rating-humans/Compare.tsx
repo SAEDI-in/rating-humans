@@ -50,7 +50,7 @@ export default function Compare({left, right, navigate}: {
     {!results && !error && <p className="mt-8">Loading votes…</p>}
     {results && <div className="mt-6 grid gap-4">{categories(football).map((category) => {
       const count = (choice: Choice) => results.totals.find((v) => v.category === category.id && v.choice === choice)?.count ?? 0;
-      const total = count('messi') + count('ronaldo');
+      const total = count(left.id) + count(right.id);
       return <section key={category.id} className="rh-rate">
         <h3 className="text-xl font-bold">{category.title}</h3><p className="mt-1 text-sm text-zinc-400">{category.description}</p>
         <div className="mt-5 grid grid-cols-2 gap-3">{pair.map(({id: choice, name}) => <button key={choice} disabled={!!busy} onClick={() => void vote(category.id, choice)} aria-pressed={results.mine[category.id] === choice} className="rh-choice">

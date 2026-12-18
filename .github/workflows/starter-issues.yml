@@ -1,0 +1,30 @@
+name: Publish Rating Humans starter issues
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/starter-issues.yml']
+permissions:
+  contents: read
+  issues: write
+jobs:
+  starters:
+    if: github.repository == 'SAEDI-in/rating-humans'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Open missing starter issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh issue list -R "$REPO" --state all --limit 100 --json title --jq '.[].title' > existing
+          starter() {
+            if grep -Fqx "$1" existing; then return; fi
+            gh issue create -R "$REPO" --title "$1" --label 'good first issue' --label "$2" --body "$3
+
+          Start at https://saedi.in/labs/rating-humans and discuss your approach here before coding. Use local test data for votes and comments. Include reproduction steps and a phone screenshot for visual changes."
+          }
+          starter "Swap both sides of a comparison" enhancement "Add a keyboard-accessible Swap sides control to Compare.tsx. Update the URL and reverse the two people without moving votes between people. Verify reload, browser Back and a narrow screen."
+          starter "Copy a direct link to a comparison" enhancement "Add a Copy link action that preserves both profile IDs in their current order. Announce success to screen readers and display a selectable link if clipboard access fails. Test by reopening the copied URL."
+          starter "Announce search results and empty states" accessibility "Update PeopleSearch in People.tsx so assistive technology announces loading, result count, no matches and retry states without moving focus. Check that cancelling an old query does not announce stale results."

@@ -2,6 +2,8 @@
 
 A SAEDI Labs project to discover, rate, and compare public figures using Wikimedia data.
 
+[Open the app](https://saedi.in/open-source/rating-humans) · [Join the free Labs office](https://saedi.in/labs/rating-humans) · [Browse issues](https://github.com/SAEDI-in/rating-humans/issues)
+
 ## Run the frontend
 
 Install Node.js and run `npm ci` followed by `npm run dev`. Open http://localhost:3000.

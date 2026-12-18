@@ -146,3 +146,4 @@
   .rh-famous small,.rh-trends small {font-size:11px}
   .rh-directory h2 {font-size:22px}
 }
+.rh header {flex-wrap:wrap}

@@ -103,7 +103,7 @@ export default function RatingHumans() {
       <button className="rh-mode" onClick={() => navigate(left.id, compare && !home ? undefined : right.id)}>
         {compare && !home ? '← Profile' : '⇄ Compare'}
       </button>
-      <Link href="https://saedi.in">← Back to SAEDI</Link>
+      <Link href="https://saedi.in/labs/rating-humans">Labs office</Link><Link href="https://saedi.in/">← SAEDI home</Link>
     </header>
     <main>
       {error ? <div role="alert">{error} <button className="underline" onClick={() => {setError(''); setPending([...pending]);}}>Retry</button></div>
